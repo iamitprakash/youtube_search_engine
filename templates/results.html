@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}} - YouTube Search Engine</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <a href="/" class="logo-link">
+                    <i class="fab fa-youtube"></i>
+                    <h1>YouTube Search Engine</h1>
+                </a>
+            </div>
+            <div class="search-header">
+                <form action="/search" method="GET" class="search-form-header">
+                    <div class="search-input-container-header">
+                        <input 
+                            type="text" 
+                            name="q" 
+                            value="{{.query}}"
+                            placeholder="Search YouTube videos..." 
+                            class="search-input-header"
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" class="search-button-header">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="results-info">
+                <h2>Search Results for "{{.query}}"</h2>
+                <p class="results-count">Found {{len .results}} videos</p>
+            </div>
+
+            <div class="results-container">
+                {{range .results}}
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <a href="https://www.youtube.com/watch?v={{.VideoID}}" target="_blank">
+                            <img src="{{.Thumbnail}}" alt="{{.Title}}" loading="lazy">
+                            {{if .Duration}}
+                            <span class="duration">{{.Duration}}</span>
+                            {{end}}
+                        </a>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">
+                            <a href="https://www.youtube.com/watch?v={{.VideoID}}" target="_blank">
+                                {{.Title}}
+                            </a>
+                        </h3>
+                        <div class="video-meta">
+                            <span class="channel-name">
+                                <i class="fas fa-user"></i>
+                                {{.ChannelName}}
+                            </span>
+                            {{if .ViewCount}}
+                            <span class="view-count">
+                                <i class="fas fa-eye"></i>
+                                {{.ViewCount}}
+                            </span>
+                            {{end}}
+                            {{if .PublishedAt}}
+                            <span class="publish-date">
+                                <i class="fas fa-calendar"></i>
+                                {{.PublishedAt}}
+                            </span>
+                            {{end}}
+                        </div>
+                        <p class="video-description">{{.Description}}</p>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v={{.VideoID}}" target="_blank" class="watch-button">
+                                <i class="fas fa-play"></i>
+                                Watch on YouTube
+                            </a>
+                            <button class="share-button" onclick="shareVideo('{{.VideoID}}', '{{.Title}}')">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+
+            {{if not .results}}
+            <div class="no-results">
+                <div class="no-results-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>No videos found</h3>
+                <p>Try different keywords or check your spelling</p>
+                <a href="/" class="back-home">Back to Home</a>
+            </div>
+            {{end}}
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 YouTube Search Engine. Built with Go and ❤️</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
